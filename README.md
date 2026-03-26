@@ -37,7 +37,7 @@ jobs:
     env:
       CF_PROXY_PORT: 4600                           # set the port for the local proxy server
     steps:
-      - uses: Voodoo262/cloudflare-access-proxy@v1  # start the proxy server
+      - uses: msaiducar/cloudflare-access-proxy@v1  # start the proxy server
         with:
           cf-access-client-id: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           cf-access-client-secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
@@ -55,6 +55,9 @@ jobs:
 - `cf-access-client-secret` - (required) Client Secret of the service token
 - `target-url` - (required) Public hostname of Cloudflare Access application
 - `listen-port` - (optional) Port the reverse proxy will listen on (default: 8080)
+
+### Node.js Compatibility
+This action supports Node.js 20, 22, and 24 (default).
 
 ### Prerequisites
 1. A domain name configured to use Cloudflare DNS
